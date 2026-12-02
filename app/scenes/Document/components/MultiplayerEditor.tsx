@@ -350,17 +350,21 @@ function MultiplayerEditor(
   return (
     <>
       {showCache && (
-        <Editor
-          editorStyle={props.editorStyle}
-          embedsDisabled={props.embedsDisabled}
-          defaultValue={props.defaultValue}
-          extensions={props.extensions}
-          scrollTo={props.scrollTo}
-          headingPrefix={props.headingPrefix}
-          cacheOnly
-          readOnly
-          ref={ref}
-        />
+        // The cached copy is a visual placeholder only; keep it out of the
+        // accessibility tree so it is not mistaken for a second editor.
+        <div aria-hidden="true">
+          <Editor
+            editorStyle={props.editorStyle}
+            embedsDisabled={props.embedsDisabled}
+            defaultValue={props.defaultValue}
+            extensions={props.extensions}
+            scrollTo={props.scrollTo}
+            headingPrefix={props.headingPrefix}
+            cacheOnly
+            readOnly
+            ref={ref}
+          />
+        </div>
       )}
       <Editor
         {...props}
